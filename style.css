@@ -1,0 +1,179 @@
+/* Our colours. The --bs-... lines change Bootstrap's own colours,
+   so classes like bg-primary, text-primary and text-muted use them. */
+:root {
+  --cf-berry: #79506c;
+  --cf-berry-dark: #613c55;
+  --cf-coral: #e28a71;
+  --cf-bg: #f7f3f0;
+  --cf-surface: #fffdfb;
+  --cf-soft-lilac: #f0eaf3;
+
+  --bs-primary: #79506c;
+  --bs-primary-rgb: 121, 80, 108;
+  --bs-primary-bg-subtle: #f0eaf3;
+  --bs-primary-border-subtle: #f8e9e5;
+  --bs-body-color: #392f3e;
+  --bs-body-color-rgb: 57, 47, 62;
+  --bs-secondary-color: #817984;
+  --bs-border-color: #eee5e1;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(226, 138, 113, 0.12), transparent 32rem),
+    var(--cf-bg);
+}
+
+/* navbar */
+.cf-nav {
+  --bs-navbar-color: rgba(255, 253, 251, 0.82);
+  --bs-navbar-hover-color: #fffdfb;
+  --bs-navbar-active-color: #fffdfb;
+}
+
+.cf-nav .navbar-brand i {
+  color: #ffd1bf;
+}
+
+.cf-nav .nav-link:hover,
+.cf-nav .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 767.98px) {
+  .cf-nav .nav-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* buttons: Bootstrap button variables set to our colours */
+.btn {
+  --bs-btn-border-radius: 0.7rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--cf-berry);
+  --bs-btn-border-color: var(--cf-berry);
+  --bs-btn-hover-bg: var(--cf-berry-dark);
+  --bs-btn-hover-border-color: var(--cf-berry-dark);
+  --bs-btn-active-bg: var(--cf-berry-dark);
+  --bs-btn-active-border-color: var(--cf-berry-dark);
+  --bs-btn-focus-shadow-rgb: 121, 80, 108;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--cf-berry);
+  --bs-btn-border-color: #cdb8c8;
+  --bs-btn-hover-bg: var(--cf-berry);
+  --bs-btn-hover-border-color: var(--cf-berry);
+  --bs-btn-active-bg: var(--cf-berry-dark);
+  --bs-btn-active-border-color: var(--cf-berry-dark);
+  --bs-btn-focus-shadow-rgb: 121, 80, 108;
+}
+
+.btn-light {
+  --bs-btn-color: var(--cf-berry-dark);
+  --bs-btn-bg: var(--cf-soft-lilac);
+  --bs-btn-border-color: var(--cf-soft-lilac);
+  --bs-btn-hover-bg: #e8dce9;
+  --bs-btn-hover-border-color: #e8dce9;
+}
+
+/* like and dislike buttons (normal and voted) */
+.btn-like {
+  --bs-btn-color: var(--cf-berry);
+  --bs-btn-bg: var(--cf-soft-lilac);
+  --bs-btn-border-color: var(--cf-soft-lilac);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cf-berry);
+  --bs-btn-hover-border-color: var(--cf-berry);
+}
+
+.btn-like-active {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cf-berry);
+  --bs-btn-border-color: var(--cf-berry);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cf-berry-dark);
+  --bs-btn-hover-border-color: var(--cf-berry-dark);
+}
+
+.btn-dislike {
+  --bs-btn-color: #9a665c;
+  --bs-btn-bg: #fbefeb;
+  --bs-btn-border-color: #fbefeb;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #b96f61;
+  --bs-btn-hover-border-color: #b96f61;
+}
+
+.btn-dislike-active {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #b96f61;
+  --bs-btn-border-color: #b96f61;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #a2594c;
+  --bs-btn-hover-border-color: #a2594c;
+}
+
+/* cards */
+.card {
+  --bs-card-bg: var(--cf-surface);
+  --bs-card-border-radius: 1.1rem;
+  --bs-card-inner-border-radius: 1rem;
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-spacer-x: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(69, 49, 62, 0.045);
+}
+
+.post-card:hover,
+.person-card:hover,
+.friend-card:hover {
+  box-shadow: 0 8px 24px rgba(69, 49, 62, 0.08);
+}
+
+/* forms */
+.form-control:focus,
+.form-select:focus {
+  border-color: #bd91ae;
+  box-shadow: 0 0 0 0.2rem rgba(121, 80, 108, 0.13);
+}
+
+.form-check-input:checked {
+  background-color: var(--cf-berry);
+  border-color: var(--cf-berry);
+}
+
+/* small helpers Bootstrap does not have */
+.border-coral {
+  --bs-border-color: var(--cf-coral);
+}
+
+.text-coral {
+  color: var(--cf-coral) !important;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.login-wrap {
+  min-height: min(70vh, 620px);
+}
+
+.home-profile-cover {
+  height: 82px;
+  background: linear-gradient(120deg, #e6b19e, #b993b1 95%);
+}
+
+.home-avatar {
+  margin-top: -42px;
+}
+
+.empty-state {
+  border-style: dashed !important;
+}

@@ -1,0 +1,9 @@
+Concurrent creation requests sent: 8
+Successful creations: 3
+Rejected creations: 5
+All statuses: 201, 201, 201, 409, 409, 409, 409, 409
+Rejected: 409 Maximum of 5 active requests reached
+Rejected: 409 Maximum of 5 active requests reached
+Rejected: 409 Maximum of 5 active requests reached
+Rejected: 409 Maximum of 5 active requests reached
+Rejected: 409 Maximum of 5 active requests reached

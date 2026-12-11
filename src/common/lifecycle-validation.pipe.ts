@@ -1,5 +1,4 @@
 import { ArgumentMetadata, Injectable, ValidationPipe } from '@nestjs/common';
-import type { FixFlowRequest } from './request.types.js';
 
 @Injectable()
 export class LifecycleValidationPipe extends ValidationPipe {
@@ -12,10 +11,6 @@ export class LifecycleValidationPipe extends ValidationPipe {
   }
 
   override async transform(value: unknown, metadata: ArgumentMetadata): Promise<unknown> {
-    const request = metadata.data
-      ? undefined
-      : undefined;
-
     console.log(`PIPE validation started type=${metadata.type}`);
     try {
       const transformed = await super.transform(value, metadata);

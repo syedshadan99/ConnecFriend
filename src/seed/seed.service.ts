@@ -13,6 +13,10 @@ export class SeedService implements OnApplicationBootstrap {
   constructor(@Inject(FIXFLOW_STORE) private readonly store: FixFlowStore) {}
 
   async onApplicationBootstrap(): Promise<void> {
+    if (process.argv.includes('--reset')) {
+      await this.store.reset?.();
+    }
+
     await this.store.runExclusive(async () => {
       if (this.store.users.length > 0) return;
 

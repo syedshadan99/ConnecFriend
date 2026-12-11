@@ -11,9 +11,11 @@ import type { FixFlowRequest } from './request.types.js';
 export class ResponseInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const request = context.switchToHttp().getRequest<FixFlowRequest>();
+    console.log(`INTERCEPTOR before requestId=${request.requestId ?? 'none'}`);
 
     return next.handle().pipe(
       map((data) => {
+        console.log(`INTERCEPTOR after success requestId=${request.requestId ?? 'none'}`);
         if (
           data &&
           typeof data === 'object' &&
@@ -23,8 +25,6 @@ export class ResponseInterceptor implements NestInterceptor {
           return data;
         }
 
-        console.log(`INTERCEPTOR before controller requestId=${request.requestId ?? 'none'}`);
-        console.log(`INTERCEPTOR after success requestId=${request.requestId ?? 'none'}`);
         return {
           success: true,
           data,

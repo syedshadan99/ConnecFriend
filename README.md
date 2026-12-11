@@ -2,8 +2,8 @@
 
 ## Student
 
-- Student name: WRITE STUDENT NAME
-- Roll number: WRITE ROLL NUMBER
+- Student name: SYED SHADAN RAZA
+- Roll number: 241911
 
 ## Tested versions
 
@@ -21,15 +21,16 @@ copy .env.example .env
 npm run start
 ```
 
-Set `JWT_SECRET` to a long private value and `JWT_EXPIRES_IN_SECONDS` to a positive number. The server runs at `http://127.0.0.1:3000/api`.
+Create a PostgreSQL database named `fixflow`, then set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in `.env`. Set `JWT_SECRET` to a long private value and `JWT_EXPIRES_IN_SECONDS` to a positive number. TypeORM creates and updates the tables with `synchronize: true`. The server runs at `http://127.0.0.1:3000/api`.
 
 ## Seed and reset behavior
 
 ```bash
 npm run seed
+npm run seed -- --reset
 ```
 
-The seed runs during server startup. Every restart clears the process memory and creates 2 requesters, 3 technicians, 1 dispatcher, 4 categories, and 3 representative requests. Every demo password is `Password1`.
+The seed command inserts demo data if the database is empty. Add `--reset` to clear the tables and reseed. Server startup also seeds an empty database. It creates 2 requesters, 3 technicians, 1 dispatcher, 4 categories, and 3 representative requests. Every demo password is `Password1`.
 
 - Requesters: `ayesha@example.com`, `bilal@example.com`
 - Technicians: `sara.tech@example.com`, `usman.tech@example.com`, `hamza.tech@example.com`
@@ -45,14 +46,19 @@ npm run start:dev
 npm test
 npm run test:fake-store
 npm run test:concurrency
+npm run test:technician-capacity
+npm run test:extended-acceptance
 npm run lint
 ```
 
 ## Extra files and evidence
 
-- `extras/postman/` contains the Postman collection and local environment template.
-- `extras/scripts/concurrency-test.mjs` runs competing request creations against the live API.
-- `evidence/` contains the requirement checklist, lifecycle examples, concurrency output, and architecture explanation.
+- `evidence/submission/postman/` contains the Postman collection and local environment template.
+- `evidence/submission/scripts/concurrency-test.mjs` runs competing request creations against the live API.
+- `evidence/submission/scripts/technician-capacity-test.mjs` tests competing assignments to one technician against the three-job limit.
+- `evidence/submission/scripts/extended-acceptance-test.mjs` tests additional authentication, ownership, edit/cancel, reopen, rating, and category-deactivation cases.
+- `evidence/submission/` contains the requirement checklist, lifecycle examples, concurrency output, and architecture explanation required for submission.
+- `extras/` contains non-required staging material and is not included in the submission archive.
 
 The Postman files use `baseUrl`, `requesterToken`, `technicianToken`, and `dispatcherToken` variables. Import the collection and environment into Postman, start the API, then add tokens after logging in as each seeded account.
 
@@ -95,8 +101,6 @@ Create request:
 
 ## Known limitations
 
-- Storage is in memory and resets on every server restart.
-- Data is not shared across multiple server processes.
 - Refresh tokens and logout revocation are not implemented.
 - The fake-store test replaces `FIXFLOW_STORE` through constructor injection.
 

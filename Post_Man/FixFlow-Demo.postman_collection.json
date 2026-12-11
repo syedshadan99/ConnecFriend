@@ -1,0 +1,91 @@
+{
+  "info": {
+    "_postman_id": "93cdb471-380a-4a95-aeae-05af92ef21cc",
+    "name": "FixFlow Viva Demo",
+    "description": "Run in order. Set tokens and requestId in collection variables after the login and create-request responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "241911"
+  },
+  "variable": [
+    { "key": "requesterToken", "value": "", "type": "string" },
+    { "key": "dispatcherToken", "value": "", "type": "string" },
+    { "key": "technicianToken", "value": "", "type": "string" },
+    { "key": "requestId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 Login - Requester",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"ayesha@example.com\",\n  \"password\": \"Password1\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/auth/login", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "auth", "login"] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('requesterToken', body.data.accessToken);", "console.log('Requester token saved automatically');"] } }],
+      "response": []
+    },
+    {
+      "name": "02 Login - Dispatcher",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"dispatcher@example.com\",\n  \"password\": \"Password1\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/auth/login", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "auth", "login"] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('dispatcherToken', body.data.accessToken);", "console.log('Dispatcher token saved automatically');"] } }],
+      "response": []
+    },
+    {
+      "name": "03 Login - Technician",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"sara.tech@example.com\",\n  \"password\": \"Password1\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/auth/login", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "auth", "login"] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('technicianToken', body.data.accessToken);", "console.log('Technician token saved automatically');"] } }],
+      "response": []
+    },
+    {
+      "name": "04 Create Request - Requester",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }, { "key": "Authorization", "value": "Bearer {{requesterToken}}", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Projector not working\",\n  \"description\": \"The classroom projector does not turn on during lectures.\",\n  \"categoryId\": 1,\n  \"building\": \"Science Block\",\n  \"room\": \"S-201\",\n  \"priority\": \"HIGH\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/requests", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests"] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const body = pm.response.json();", "pm.collectionVariables.set('requestId', String(body.data.id));", "console.log('Request ID saved automatically: ' + body.data.id);"] } }],
+      "response": []
+    },
+    {
+      "name": "05 Assign Request - Dispatcher",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }, { "key": "Authorization", "value": "Bearer {{dispatcherToken}}", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"technicianId\": 3\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/requests/{{requestId}}/assign", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests", "{{requestId}}", "assign"] } },
+      "response": []
+    },
+    {
+      "name": "06 Start Work - Technician",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{technicianToken}}", "type": "text" }], "url": { "raw": "http://127.0.0.1:3000/api/requests/{{requestId}}/start", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests", "{{requestId}}", "start"] } },
+      "response": []
+    },
+    {
+      "name": "07 Resolve Work - Technician",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }, { "key": "Authorization", "value": "Bearer {{technicianToken}}", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"resolutionNote\": \"Projector power connection was repaired successfully.\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/requests/{{requestId}}/resolve", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests", "{{requestId}}", "resolve"] } },
+      "response": []
+    },
+    {
+      "name": "08 Close Request - Requester",
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{requesterToken}}", "type": "text" }], "url": { "raw": "http://127.0.0.1:3000/api/requests/{{requestId}}/close", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests", "{{requestId}}", "close"] } },
+      "response": []
+    },
+    {
+      "name": "09 Feedback - Requester",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json", "type": "text" }, { "key": "Authorization", "value": "Bearer {{requesterToken}}", "type": "text" }], "body": { "mode": "raw", "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Work was completed quickly.\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "http://127.0.0.1:3000/api/requests/{{requestId}}/feedback", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests", "{{requestId}}", "feedback"] } },
+      "response": []
+    },
+    {
+      "name": "10 Details and History",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{requesterToken}}", "type": "text" }], "url": { "raw": "http://127.0.0.1:3000/api/requests/{{requestId}}", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests", "{{requestId}}"] } },
+      "response": []
+    },
+    {
+      "name": "11 Requester Dashboard",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{requesterToken}}", "type": "text" }], "url": { "raw": "http://127.0.0.1:3000/api/dashboard", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "dashboard"] } },
+      "response": []
+    },
+    {
+      "name": "12 Technician Dashboard",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{technicianToken}}", "type": "text" }], "url": { "raw": "http://127.0.0.1:3000/api/dashboard", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "dashboard"] } },
+      "response": []
+    },
+    {
+      "name": "13 Dispatcher Dashboard",
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{dispatcherToken}}", "type": "text" }], "url": { "raw": "http://127.0.0.1:3000/api/dashboard", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "dashboard"] } },
+      "response": []
+    },
+    {
+      "name": "14 Security Test - No Token (401)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://127.0.0.1:3000/api/requests", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "3000", "path": ["api", "requests"] } },
+      "response": []
+    }
+  ]
+}

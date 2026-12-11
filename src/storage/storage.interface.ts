@@ -71,4 +71,5 @@ export interface FixFlowStore {
   nextFeedbackId: number;
 
   runExclusive: <T>(work: () => T | Promise<T>) => Promise<T>;
+  reset?: () => Promise<void>;
 }

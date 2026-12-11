@@ -12,7 +12,6 @@ import type {
   FixFlowStore,
   HistoryRecord,
   RequestRecord,
-  UserRecord,
 } from '../storage/storage.interface.js';
 import {
   AssignRequestDto,
@@ -100,7 +99,14 @@ export class RequestsService {
 
   update(id: number, dto: UpdateRequestDto, actor: AuthenticatedPayload) {
     return this.store.runExclusive(async () => {
-      if (Object.keys(dto).length === 0) {
+      if (
+        dto.title === undefined &&
+        dto.description === undefined &&
+        dto.categoryId === undefined &&
+        dto.building === undefined &&
+        dto.room === undefined &&
+        dto.priority === undefined
+      ) {
         throw new BadRequestException('Update body cannot be empty');
       }
 

@@ -39,7 +39,11 @@ export class CategoriesService {
 
   update(id: number, dto: UpdateCategoryDto) {
     return this.store.runExclusive(async () => {
-      if (Object.keys(dto).length === 0) {
+      if (
+        dto.name === undefined &&
+        dto.description === undefined &&
+        dto.active === undefined
+      ) {
         throw new BadRequestException('Update body cannot be empty');
       }
 
